@@ -6,12 +6,12 @@ Interactive showcase for DCYFR starter templates, served in production at https:
 
 ## Stack
 
-- Next.js `^16.4.3` (App Router) with React `^19.0.0`, TypeScript `^5`
+- Next.js `^16.4.3` (App Router) with React `^19.0.0`, TypeScript `^6`
 - Tailwind CSS `^4.3.3` through `@tailwindcss/postcss`; there is no Tailwind config file
 - shadcn (`new-york` style) with the `@dcyfr-labs` registry (`https://registry.dcyfr.ai/r/{name}.json`, see `components.json`)
 - `@sentry/nextjs` `^10`, `@vercel/analytics`, `@vercel/speed-insights`, `next-themes`
 - Playwright `^1.58.2` for e2e, contrast and visual-regression tests
-- ESLint `^9` flat config (`eslint.config.mjs`)
+- ESLint `^10` flat config (`eslint.config.mjs`)
 
 ## Directory map
 
@@ -54,7 +54,7 @@ There is no `.env.example`. The names below are the ones the code reads, and all
 
 ## CI
 
-- `ci.yml`: `typecheck`, `lint` and `build` matrix on Node 20.
+- `ci.yml`: `typecheck`, `lint` and `build` matrix on Node 24.
 - `design-tokens.yml`: palette and primitive-color guards, identity-clobber and theme-wiring checks.
 - `visual-regression.yml`: runs on Vercel preview `deployment_status` or dispatch (`base_url`, `update_baselines`); contrast spec, then snapshots (Node 22).
 - `codeql.yml`, `semgrep.yml`: weekly (Monday 09:00 UTC), PRs and pushes to `main`; Semgrep needs `SEMGREP_APP_TOKEN`. The Dependabot auto-merge workflows handle dependency PRs.
