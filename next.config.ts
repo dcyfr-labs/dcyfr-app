@@ -1,4 +1,4 @@
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -19,10 +19,8 @@ export default withSentryConfig(nextConfig, {
   // Upload source maps only in CI/production
   widenClientFileUpload: true,
   sourcemaps: { disable: false, deleteSourcemapsAfterUpload: true },
-  disableLogger: true,
 
   // Tunnel Sentry requests through /api/monitoring to avoid ad-blockers
   tunnelRoute: '/monitoring',
 
-  automaticVercelMonitors: true,
 });
